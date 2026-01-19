@@ -13,4 +13,8 @@ export class UserService {
   getUsers(tenantId: string) {
     return this.users.findAll(tenantId);
   }
+
+  findByEmail(tenantId: string, email: string) {
+    return this.users.findByEmail(tenantId, email);
+  }
 }
