@@ -9,19 +9,19 @@ export abstract class BaseTenantRepository<T extends BaseTenantEntity> {
   }
 
   // 🔐 tenant enforced
-  async findOneById(id: string, tenantId: string): Promise<T | null> {
+  async findOneById(id: number, tenantId: number): Promise<T | null> {
     return this.repository.findOne({
       where: { id, tenantId } as FindOptionsWhere<T>,
     });
   }
 
-  async findAll(tenantId: string): Promise<T[]> {
+  async findAll(tenantId: number): Promise<T[]> {
     return this.repository.find({
       where: { tenantId } as FindOptionsWhere<T>,
     });
   }
 
-  async createOne(tenantId: string, data: DeepPartial<T>): Promise<T> {
+  async createOne(tenantId: number, data: DeepPartial<T>): Promise<T> {
     const entity = this.repository.create({
       ...data,
       tenantId,
@@ -30,14 +30,14 @@ export abstract class BaseTenantRepository<T extends BaseTenantEntity> {
     return this.repository.save(entity);
   }
 
-  async updateById(id: string, tenantId: string, data: DeepPartial<T>) {
+  async updateById(id: number, tenantId: number, data: DeepPartial<T>) {
     return this.repository.update(
       { id, tenantId } as FindOptionsWhere<T>,
       data as any,
     );
   }
 
-  async deleteById(id: string, tenantId: string) {
+  async deleteById(id: number, tenantId: number) {
     return this.repository.delete({
       id,
       tenantId,

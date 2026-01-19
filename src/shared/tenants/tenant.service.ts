@@ -9,7 +9,7 @@ export class TenantService {
     return this.tenants.createTenant(name);
   }
 
-  async getTenant(id: string) {
+  async getTenant(id: number) {
     return this.tenants.findById(id);
   }
 }

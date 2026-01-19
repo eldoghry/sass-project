@@ -1,5 +1,5 @@
 export class RegisterDto {
-  tenantId: string;
+  tenantId: number;
   email: string;
   password: string;
 }

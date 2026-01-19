@@ -10,7 +10,7 @@ export class FeatureRepository {
     private readonly tenantFeatureRepo: Repository<TenantFeatureEntity>,
   ) {}
 
-  async findTenantFeatures(tenantId: string) {
+  async findTenantFeatures(tenantId: number) {
     return this.tenantFeatureRepo.find({
       where: { tenantId },
       relations: ['feature'],

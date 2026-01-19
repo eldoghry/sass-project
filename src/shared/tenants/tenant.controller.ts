@@ -11,7 +11,7 @@ export class TenantController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id') id: number) {
     return this.service.getTenant(id);
   }
 }

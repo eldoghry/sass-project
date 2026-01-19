@@ -8,8 +8,8 @@ import {
 } from 'typeorm';
 
 export abstract class AbstractBaseEntity extends BaseEntity {
-  @PrimaryGeneratedColumn('uuid')
-  id: string;
+  @PrimaryGeneratedColumn()
+  id: number;
 
   @CreateDateColumn()
   createdAt: Date;

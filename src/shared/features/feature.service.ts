@@ -9,11 +9,11 @@ export class FeatureService {
     private readonly redis: RedisService,
   ) {}
 
-  private cacheKey(tenantId: string) {
+  private cacheKey(tenantId: number) {
     return `tenant:${tenantId}:features`;
   }
 
-  async isEnabled(tenantId: string, code: string): Promise<boolean> {
+  async isEnabled(tenantId: number, code: string): Promise<boolean> {
     const key = this.cacheKey(tenantId);
 
     const cached = await this.redis?.get(key);
@@ -36,7 +36,7 @@ export class FeatureService {
     return map[code] === true;
   }
 
-  async invalidateCache(tenantId: string) {
+  async invalidateCache(tenantId: number) {
     await this.redis?.del(this.cacheKey(tenantId));
   }
 }

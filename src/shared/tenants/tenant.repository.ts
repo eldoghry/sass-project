@@ -15,7 +15,7 @@ export class TenantRepository {
     return this.repo.save(tenant);
   }
 
-  findById(id: string) {
+  findById(id: number) {
     return this.repo.findOne({ where: { id } });
   }
 }

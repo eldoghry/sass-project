@@ -10,7 +10,7 @@ export class UserRepository extends BaseTenantRepository<UserEntity> {
   }
 
   async findByEmail(
-    tenantId: string,
+    tenantId: number,
     email: string,
   ): Promise<UserEntity | null> {
     return this.repository.findOne({

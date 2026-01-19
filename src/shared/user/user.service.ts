@@ -6,15 +6,15 @@ import { CreateUserDto } from './dtos/create-user.dto';
 export class UserService {
   constructor(private readonly users: UserRepository) {}
 
-  createUser(tenantId: string, dto: CreateUserDto) {
+  createUser(tenantId: number, dto: CreateUserDto) {
     return this.users.createOne(tenantId, dto);
   }
 
-  getUsers(tenantId: string) {
+  getUsers(tenantId: number) {
     return this.users.findAll(tenantId);
   }
 
-  findByEmail(tenantId: string, email: string) {
+  findByEmail(tenantId: number, email: string) {
     return this.users.findByEmail(tenantId, email);
   }
 }

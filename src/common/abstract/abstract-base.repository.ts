@@ -8,13 +8,13 @@ export abstract class AbstractBaseRepository<T extends AbstractBaseEntity> {
     this.repository = dataSource.getRepository(entity);
   }
 
-  async findOneById(id: string): Promise<T | null> {
+  async findOneById(id: number): Promise<T | null> {
     return this.repository.findOne({
       where: { id } as FindOptionsWhere<T>,
     });
   }
 
-  async findAll(id: string): Promise<T[]> {
+  async findAll(id: number): Promise<T[]> {
     return this.repository.find({
       where: { id } as FindOptionsWhere<T>,
     });
@@ -28,11 +28,11 @@ export abstract class AbstractBaseRepository<T extends AbstractBaseEntity> {
     return this.repository.save(entity);
   }
 
-  async updateById(id: string, data: DeepPartial<T>) {
+  async updateById(id: number, data: DeepPartial<T>) {
     return this.repository.update({ id } as FindOptionsWhere<T>, data as any);
   }
 
-  async deleteById(id: string) {
+  async deleteById(id: number) {
     return this.repository.delete({
       id,
     } as FindOptionsWhere<T>);

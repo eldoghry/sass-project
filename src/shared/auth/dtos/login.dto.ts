@@ -1,5 +1,5 @@
 export class LoginDto {
-  tenantId: string;
+  tenantId: number;
   email: string;
   password: string;
 }
