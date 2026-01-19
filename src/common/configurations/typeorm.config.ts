@@ -1,5 +1,6 @@
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModuleAsyncOptions } from '@nestjs/typeorm';
+import { SnakeNamingStrategy } from './snake-naming.strategy';
 
 export const TYPEORM_CONFIG: TypeOrmModuleAsyncOptions = {
   imports: [ConfigModule],
@@ -12,6 +13,7 @@ export const TYPEORM_CONFIG: TypeOrmModuleAsyncOptions = {
     password: config.get<string>('DATABASE_PASS'),
     database: config.get<string>('DATABASE_NAME'),
     autoLoadEntities: true,
-    synchronize: true, // Set to false in production
+    synchronize: config.get<string>('NODE_env') === 'development',
+    namingStrategy: new SnakeNamingStrategy(),
   }),
 };
